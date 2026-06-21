@@ -19,9 +19,18 @@ const USE_MEMORY_DB = process.env.USE_MEMORY_DB === "1" || !MONGODB_URI;
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server, { cors: { origin: CLIENT_URL } });
+const io = new Server(server, {
+  cors: {
+    origin: CLIENT_URL,
+    methods: ["GET", "POST"],
+    credentials: true,
+  },
+});
 
-app.use(cors({ origin: CLIENT_URL }));
+app.use(cors({
+  origin: CLIENT_URL,
+  credentials: true,
+}));
 app.use(express.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/api", uploadRouter);
